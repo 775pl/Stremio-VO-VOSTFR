@@ -17,7 +17,13 @@ assert.deepEqual(st.map(s => s.url), ["vo","sub","both"]);
 assert.equal(st[0].name, "VOSTFR\n1080p");
 assert.equal(manifests.stfr.name, "FR Embedded First");
 assert.equal(st[0].title, "Dune 2021 FANSUB\n[TB ⚡] Debridio\n4.39 GB");
-assert.equal(st[0].description, st[0].title);
+for (const mode of ["vf", "stfr"]) {
+  const input = { title: "Dune.VF.VOSTFR.1080p", description: "4.39 GB", url: "https://example.org/video" };
+  const [result] = JSON.parse(JSON.stringify(rankStreams([input], mode)));
+  assert.equal(result.title, "Dune\n4.39 GB");
+  assert.equal("description" in result, false);
+  assert.equal(result.url, input.url);
+}
 const [bonus] = rankStreams([{
   name: "[TB]\nDebridio\n1080p",
   title: "Dune.Premiere.Partie.2021.BONUS.VOSTFR.BluRay.x264.mkv\n5.43 GB"

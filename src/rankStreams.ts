@@ -31,11 +31,12 @@ function compact({ stream, text, vo, resolution }: ReturnType<typeof classify>, 
     .replace(/\s+/g, " ").trim();
   const details = [source, codec, size].filter(Boolean).join(" · ");
   const title = [displayName, provider, details].filter(Boolean).join("\n") || raw || "Vidéo";
+  // Stremio Core treats title as an alias of description. Send only the legacy key.
+  const { description: _description, ...metadata } = stream;
   return {
-    ...stream,
+    ...metadata,
     name: resolution ? label + "\n" + (resolution === 2160 ? "4K" : resolution + "p") : label,
-    title,
-    description: title
+    title
   };
 }
 
